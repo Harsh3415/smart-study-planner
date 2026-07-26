@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Planner - Your Learning Journey Starts Here!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <span class="logo-text">StudyMaster</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-level">Level <span id="user-level">2</span></div>
+                    <div class="user-xp">
+                        <div class="xp-bar">
+                            <div class="xp-progress" id="xp-progress"></div>
+                        </div>
+                        <span class="xp-text"><span id="current-xp">280</span>/<span id="max-xp">320</span> XP</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Dashboard</span>
+                </li>
+                <li class="nav-item" data-section="tasks">
+                    <span class="nav-icon">✅</span>
+                    <span class="nav-text">Tasks</span>
+                </li>
+                <li class="nav-item" data-section="pomodoro">
+                    <span class="nav-icon">⏰</span>
+                    <span class="nav-text">Timer</span>
+                </li>
+                <li class="nav-item" data-section="calendar">
+                    <span class="nav-icon">📅</span>
+                    <span class="nav-text">Calendar</span>
+                </li>
+                <li class="nav-item" data-section="subjects">
+                    <span class="nav-icon">📖</span>
+                    <span class="nav-text">Subjects</span>
+                </li>
+                <li class="nav-item" data-section="progress">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Progress</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content" id="main-content">
+
+            <!-- Dashboard Section -->
+            <section class="section active" id="dashboard-section">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Welcome back! Ready to crush your study goals?</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-icon">📚</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="total-tasks">5</div>
+                                <div class="stat-label">Total Tasks</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="completed-tasks">2</div>
+                                <div class="stat-label">Completed</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="study-streak">3</div>
+                                <div class="stat-label">Day Streak</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="study-time">2.5h</div>
+                                <div class="stat-label">Today</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="today-tasks">
+                            <h3>Today's Tasks</h3>
+                            <div class="task-list" id="today-tasks-list">
+                                <!-- Tasks will be rendered here -->
+                            </div>
+                        </div>
+
+                        <div class="achievements-panel">
+                            <h3>Recent Achievements</h3>
+                            <div class="achievements-grid" id="achievements-grid">
+                                <!-- Achievements will be rendered here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Section -->
+            <section class="section" id="tasks-section">
+                <div class="section-header">
+                    <h1>Tasks</h1>
+                    <button class="btn btn-primary" id="add-task-btn">+ Add Task</button>
+                </div>
+
+                <div class="tasks-container">
+                    <div class="tasks-filters">
+                        <button class="filter-btn active" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                        <button class="filter-btn" data-filter="overdue">Overdue</button>
+                    </div>
+
+                    <div class="tasks-list" id="tasks-list">
+                        <!-- Tasks will be rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pomodoro Section -->
+            <section class="section" id="pomodoro-section">
+                <div class="section-header">
+                    <h1>Study Timer</h1>
+                    <p>Focus on your studies with the proven Pomodoro technique</p>
+                </div>
+
+                <div class="pomodoro-container">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <svg class="progress-ring" width="200" height="200">
+                                <circle class="progress-ring-background" cx="100" cy="100" r="90"></circle>
+                                <circle class="progress-ring-progress" cx="100" cy="100" r="90" id="progress-ring"></circle>
+                            </svg>
+                            <div class="timer-text">
+                                <div class="time" id="timer-display">25:00</div>
+                                <div class="timer-label" id="timer-label">Focus Time</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button class="btn btn-success" id="start-timer">Start</button>
+                        <button class="btn btn-secondary" id="pause-timer">Pause</button>
+                        <button class="btn btn-danger" id="reset-timer">Reset</button>
+                    </div>
+
+                    <div class="pomodoro-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="sessions-completed">0</span>
+                            <span class="stat-label">Sessions</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="focus-time">0h</span>
+                            <span class="stat-label">Focus Time</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Section -->
+            <section class="section" id="calendar-section">
+                <div class="section-header">
+                    <h1>Calendar</h1>
+                    <div class="calendar-nav">
+                        <button class="btn btn-secondary" id="prev-month">‹</button>
+                        <span id="current-month">September 2025</span>
+                        <button class="btn btn-secondary" id="next-month">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-container">
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar will be rendered here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subjects Section -->
+            <section class="section" id="subjects-section">
+                <div class="section-header">
+                    <h1>Subjects</h1>
+                    <button class="btn btn-primary" id="add-subject-btn">+ Add Subject</button>
+                </div>
+
+                <div class="subjects-grid" id="subjects-grid">
+                    <!-- Subjects will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="section" id="progress-section">
+                <div class="section-header">
+                    <h1>Progress & Analytics</h1>
+                    <p>Track your learning journey and celebrate achievements</p>
+                </div>
+
+                <div class="progress-container">
+                    <div class="chart-container">
+                        <h3>Study Time This Week</h3>
+                        <canvas id="study-chart" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="achievements-container">
+                        <h3>All Achievements</h3>
+                        <div class="all-achievements" id="all-achievements">
+                            <!-- All achievements will be rendered here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Add Task -->
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Task</h3>
+                <span class="close" id="close-task-modal">&times;</span>
+            </div>
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-subject">Subject</label>
+                    <select id="task-subject" name="subject" required>
+                        <option value="">Select Subject</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Priority</label>
+                    <select id="task-priority" name="priority" required>
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-due-date">Due Date</label>
+                    <input type="date" id="task-due-date" name="dueDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-estimated-time">Estimated Time (minutes)</label>
+                    <input type="number" id="task-estimated-time" name="estimatedTime" min="5" step="5" value="30">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-task">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal for Add Subject -->
+    <div class="modal" id="subject-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Subject</h3>
+                <span class="close" id="close-subject-modal">&times;</span>
+            </div>
+            <form id="subject-form">
+                <div class="form-group">
+                    <label for="subject-name">Subject Name</label>
+                    <input type="text" id="subject-name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject-color">Color</label>
+                    <input type="color" id="subject-color" name="color" value="#3B82F6">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-subject">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Subject</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div class="notification" id="notification">
+        <span class="notification-text" id="notification-text"></span>
+        <button class="notification-close" id="notification-close">&times;</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
